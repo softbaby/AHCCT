@@ -1,0 +1,163 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy)",
+  "brand_identity": {
+    "name": "Adopt Helpless Children Charitable Trust",
+    "tone": "Warm, hopeful, trustworthy, established",
+    "cultural_aesthetic": "Strong Indian cultural aesthetic without being overwhelming. Tricolour used as accents.",
+    "colors": {
+      "primary": "#FF9933",
+      "primary_hover": "#E68A2E",
+      "secondary": "#138808",
+      "secondary_hover": "#107A07",
+      "accent_navy": "#000080",
+      "background_base": "#FDFBF7",
+      "surface": "#FFFFFF",
+      "surface_muted": "#F3EFE7",
+      "border": "#EAE5D9",
+      "text_primary": "#1A1A1A",
+      "text_secondary": "#4A4A4A",
+      "text_muted": "#737373"
+    },
+    "typography": {
+      "headings": {
+        "family": "Cormorant Garamond, serif",
+        "weights": ["400", "600", "700"],
+        "color": "#000080"
+      },
+      "body": {
+        "family": "Manrope, sans-serif",
+        "weights": ["400", "500", "600"],
+        "color": "#4A4A4A"
+      }
+    }
+  },
+  "layout_spacing": {
+    "container_max_width": "max-w-7xl",
+    "section_padding": "py-16 md:py-24",
+    "grid_gap": "gap-6 md:gap-8",
+    "card_padding": "p-6 md:p-8",
+    "border_radius": {
+      "sm": "rounded-lg",
+      "md": "rounded-xl",
+      "lg": "rounded-2xl",
+      "full": "rounded-full"
+    }
+  },
+  "ui_components": {
+    "header": {
+      "tricolour_bar": {
+        "top_band": "bg-[#FF9933] h-1.5",
+        "middle_band": "bg-white h-8 flex items-center overflow-hidden",
+        "bottom_band": "bg-[#138808] h-1.5",
+        "scrolling_text": "text-[#000080] font-semibold text-sm whitespace-nowrap",
+        "text_content": "WELCOME TO ADOPT HELPLESS CHILDREN CHARITABLE TRUST • Reg. No: 250501328202 | NGO DARPAN ID: BR/2025/0867253 | PAN: AAMTA0405B | 80G Reg | 12A Reg | CSR Reg | E-anudan | SBI A/C No: 44703110576 | IFSC: SBIN0018600"
+      },
+      "top_bar": {
+        "background": "bg-[#F3EFE7]",
+        "text": "text-sm text-[#4A4A4A]",
+        "left_content": "Phone (+91) 8002485087 / 7762864168 | Support@adopthelplesschildren.com",
+        "right_content": "Social links (Twitter, Facebook, Instagram, YouTube), Login, Register"
+      },
+      "main_nav": {
+        "background": "bg-white/90 backdrop-blur-md sticky top-0 z-50",
+        "links": ["Home", "What We Do", "CSR", "Career", "Spiritual", "About", "Contact", "Donation"]
+      }
+    },
+    "hero": {
+      "layout": "Asymmetric bento grid. Large image taking up left side (md:col-span-7), text and donation CTA on the right (md:col-span-5).",
+      "cta_button": "bg-[#FF9933] text-white rounded-full px-8 py-4 font-semibold hover:bg-[#E68A2E] transition-all shadow-lg hover:-translate-y-1"
+    },
+    "cards": {
+      "style": "bg-white rounded-2xl border border-[#EAE5D9] shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden",
+      "image_container": "aspect-video w-full overflow-hidden",
+      "image": "w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+    },
+    "donation_flow": {
+      "amounts": ["₹51", "₹101", "₹501", "₹1001", "Custom"],
+      "purposes": ["Education", "Healthcare", "Environment", "Women Empowerment", "Nutrition", "Disability Support"],
+      "payment_methods": ["Credit/Debit Card", "UPI", "Bank Transfer"],
+      "amount_button_active": "bg-[#FF9933] text-white border-[#FF9933]",
+      "amount_button_inactive": "bg-white text-[#4A4A4A] border-[#EAE5D9] hover:border-[#FF9933]"
+    },
+    "chatbot": {
+      "style": "fixed bottom-6 right-6 bg-[#000080] text-white rounded-full p-4 shadow-2xl hover:scale-110 transition-transform cursor-pointer z-50"
+    }
+  },
+  "media": {
+    "images": {
+      "hero_main": {
+        "url": "https://images.pexels.com/photos/1427430/pexels-photo-1427430.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Smiling Indian siblings enjoying playtime outdoors",
+        "usage": "Main hero section image"
+      },
+      "hero_secondary": {
+        "url": "https://images.pexels.com/photos/30124240/pexels-photo-30124240.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "A group of children smiling and posing outdoors",
+        "usage": "Secondary hero visual or About Us section"
+      },
+      "program_education": {
+        "url": "https://images.pexels.com/photos/18012459/pexels-photo-18012459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Two Indian children in school uniforms concentrating on their studies",
+        "usage": "What We Do - Education Card"
+      },
+      "program_healthcare": {
+        "url": "https://images.pexels.com/photos/19438562/pexels-photo-19438562.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Indian doctor in rural area",
+        "usage": "What We Do - Healthcare Card"
+      },
+      "program_environment": {
+        "url": "https://images.pexels.com/photos/20356926/pexels-photo-20356926.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Two female farmers tending plants",
+        "usage": "What We Do - Environment Card"
+      },
+      "program_women": {
+        "url": "https://images.pexels.com/photos/33786726/pexels-photo-33786726.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Women farmers using traditional tools",
+        "usage": "What We Do - Women Empowerment Card"
+      },
+      "program_nutrition": {
+        "url": "https://images.pexels.com/photos/9345661/pexels-photo-9345661.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Mother and son enjoying a traditional Indian meal",
+        "usage": "What We Do - Nutrition Card"
+      },
+      "csr_partnership": {
+        "url": "https://images.pexels.com/photos/36712839/pexels-photo-36712839.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Corporate handshake",
+        "usage": "CSR Page Hero or Partnership Section"
+      },
+      "background_texture": {
+        "url": "https://images.unsplash.com/photo-1737276708671-256ad6c66240?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxzdWJ0bGUlMjB0ZXh0dXJlJTIwYmVpZ2UlMjBwYXBlcnxlbnwwfHx8fDE3NzY3Mzk2NDF8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Subtle beige paper texture",
+        "usage": "Background overlay with low opacity (e.g., opacity-20) to break flat digital feel"
+      }
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 for a clean, editorial look. Icon color should match the surrounding text."
+  },
+  "animation_guidelines": {
+    "scrolling_marquee": "Use react-fast-marquee for the tricolour scrolling text. Slow, steady speed (speed={40}).",
+    "page_transitions": "Framer motion for page entrance (opacity 0 to 1, y: 10 to 0).",
+    "hover_effects": "Subtle scale up on cards (scale 1.02) and subtle shadow increase."
+  },
+  "accessibility": {
+    "contrast": "Ensure white text on saffron (#FF9933) has sufficient contrast, if not, use dark navy (#000080) on saffron.",
+    "aria_labels": "All social links and image elements must have descriptive aria-labels.",
+    "focus_states": "Focus rings should use #FF9933."
+  },
+  "testing": {
+    "attributes": "All interactive elements (buttons, inputs, links, tabs) must include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the tricolour header requirement. It must have 3 distinct bands (Saffron top, White middle with scrolling text in Navy Blue, Green bottom).",
+    "Use pure HTML/Tailwind for marketing/landing pages to allow organic, asymmetrical layouts.",
+    "Use customized Shadcn UI components for the Admin Dashboard, Login/Register forms, and the Donation Flow dialog.",
+    "Donation amount buttons should be styled as selectable tiles.",
+    "Include the AI Chatbot widget as a floating button in the bottom right corner.",
+    "Avoid generic Bootstrap-like layouts. Introduce negative space, overlapping elements, and subtle background textures.",
+    "Never use dummy images. Use the URLs provided in the media section.",
+    "Ensure the fonts (Cormorant Garamond and Manrope) are imported properly via Google Fonts in index.html or global CSS."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "summary": "First iteration. 26/26 backend pytest tests PASS including real Claude Sonnet 4.5 chat + AI thank-you generation via emergentintegrations, all auth flows, donations (razorpay/phonepe/bank_transfer), verify, stats, forms (contact/career/csr/newsletter), admin endpoints with JWT guard, and bulk messaging on all 3 channels (mocked). Frontend loads, tricolour header renders, all 9 routes return 200, admin login with seeded credentials succeeds and redirects to /admin showing overview stats + 6 tabs (Donations/Contacts/Careers/CSR/Newsletter/BulkMessage) with real donation data populated. Chatbot toggle opens the panel successfully.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Global", "issues": ["Emergent-badge <a id='emergent-badge'> intercepts pointer events on bottom-right and can block clicks near it during automated testing; consider pointer-events:none on the badge anchor to avoid blocking chatbot/CTA clicks"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "None critical. Optionally: standardise a single `data-testid` naming convention (app mixes donate-* and tab-bulk while review_request referred to donation-*/tab-bulk-message)."
+  ],
+  "critical_code_review_comments": [
+    "server.py (529 lines) is still within single-file limits but close to the 700-line threshold; plan to split into routers (auth/donations/admin/chat) as more endpoints are added.",
+    "generate_thank_you lacks timeout/retry; if Claude is slow, /donations/verify can take 20+ seconds. Consider background task + webhook or shorter system prompt.",
+    "Google login endpoint trusts client-supplied email/name without verifying Google ID token (clearly MOCKED) — must be hardened before prod.",
+    "/admin/bulk-message has no recipient count cap; easy to abuse once real providers wired. Add max recipients + rate-limit.",
+    "bcrypt rounds default (12) and JWT_EXPIRE_MINUTES=10080 (7 days) — acceptable but document."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "admin@adopthelplesschildren.com / AHCCT@Admin2026 (seeded, verified working)",
+  "seed_data_creation": "Backend tests created several TEST_* donations/contacts/careers/csr/newsletter/bulk-messages in the test_database.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Actual donate-page testids are donate-purpose-{lower-kebab}, donate-next-1/2, donate-amt-{val} OR donate-custom, donate-method-{id}, donate-name/email/phone/note, donate-submit, donate-success. Admin tabs are tab-donations/contacts/careers/csr/newsletter/bulk. Bulk form fields: bulk-channel/recipients/subject/message/send. Chatbot: chatbot-toggle/panel/input/send. If retesting full donation wizard end-to-end, use these exact selectors. Claude AI response for /api/chat & /api/donations/verify takes 5-20s — use timeout>=60s.",
+  "rca of the issue": "N/A - no bugs found."
+}

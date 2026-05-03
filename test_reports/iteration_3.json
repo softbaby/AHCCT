@@ -1,0 +1,54 @@
+{
+  "summary": "Iteration 3 testing: Accounting ERP module + Spiritual removal. Backend: 18/19 new accounting tests PASS (1 integration test failed due to LIVE Razorpay signature requirement, NOT an accounting bug). Regression: 24/26 prior tests pass; the 2 failing tests (donation verify-and-ai, phonepe order create) fail due to LIVE Razorpay/PhonePe credentials swap noted in agent_to_agent_context, NOT iteration-3 changes. Frontend: All 7 accounting tabs render, recharts dashboard present, voucher form posts balanced entries successfully and appears in list, Chart of Accounts shows 33 rows (32 seeded + 1 TEST), Trial Balance balanced (Total Dr ₹18,552 = Total Cr ₹18,552), Spiritual nav removed from desktop+mobile, /spiritual route 'No routes matched' (renders empty layout - acceptable since file was deleted), topbar shows 'Accounts' link for admin role.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/donations/verify", "issue": "Pre-existing test now fails because Razorpay switched from MOCK to LIVE — verify rejects mock pay_id with 'Signature verification failed'. Not a code bug; tests using mock pay_id need to be skipped or marked xfail. Confirmed via context note."},
+      {"endpoint": "/api/donations/create (phonepe)", "issue": "Returns 502 INVALID_CLIENT (35-char secret, expected 36) — already documented as known mocked-credential issue."},
+      {"endpoint": "/api/accounting/vouchers", "issue": "voucher_no = `V{year}/{count_documents+1:05d}` is racy under concurrent voucher creation (same as receipt_no carry-over). Could yield duplicate voucher_no. Use atomic counter collection."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/spiritual deleted route", "issues": ["Route returns no 404 page — silently renders Layout-only (header/footer/empty main). Console warns 'No routes matched location /spiritual'. Acceptable but a friendly 404 page would be cleaner."]},
+      {"screen": "Accounting Dashboard", "issues": ["Recharts emits transient warnings 'width(-1) height(-1)' on first paint when ResponsiveContainer is inside a hidden tab — cosmetic only, chart renders correctly once tab is active."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_accounting.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_media_receipt.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Update /app/backend/tests/backend_test.py donation tests (test_donation_verify_and_ai, test_donation_create[phonepe]) to xfail or skip when LIVE Razorpay/PhonePe credentials cannot accept mock payloads — tests are no longer valid against LIVE gateways.",
+    "Optional: replace voucher_no count_documents with atomic counter; same fix recommended in iter-2 for receipt_no.",
+    "Optional: add /spiritual → /404 redirect or 404 component for deleted-page UX."
+  ],
+  "critical_code_review_comments": [
+    "server.py is now 1108 lines — exceeds the 700-line threshold flagged in iter-2. STRONGLY recommend splitting into routers (auth/donations/admin/media/accounting/chat). The accounting module alone is ~290 lines and is a clean candidate for /app/backend/routers/accounting.py.",
+    "_ledger_aggregate iterates all vouchers + all donations without an index hint. Add MongoDB indexes on `vouchers.date` and `donations.verified_at` for FY queries; with ~100K donations this will hit perf cliff.",
+    "voucher_no = `V{year}/{count_documents+1:05d}` is racy (same RCA as receipt_no in iter-2). Two concurrent POSTs can produce duplicate voucher_no.",
+    "balance_sheet() calls income_expenditure() which re-runs _ledger_aggregate twice → ledger fetched 3× per BS request. Cache in a single call.",
+    "create_account does not validate `code` format (e.g., numeric/4-digit) — a user could create code='abc' which then is sorted oddly in the 4xxx/5xxx convention.",
+    "PURPOSE_TO_ACCOUNT and GATEWAY_TO_ACCOUNT mappings are hardcoded. If admin adds a new purpose ('Disaster Relief') donations for it silently default to '4000' (Education) — wrong attribution. Make this configurable or fail-fast.",
+    "FY filter on /accounting/vouchers uses string compare on `date` field (YYYY-MM-DD). Works but if any voucher stores datetime instead of string, comparison breaks. Enforce schema.",
+    "DELETE /api/accounting/vouchers/{vid} is hard-delete; no audit trail. For an accounting system, soft-delete + reversal voucher is the norm (compliance/audit).",
+    "No endpoint to UPDATE a voucher — only create+delete. Accountants will need edit capability or the workflow forces delete-and-recreate which loses voucher_no continuity."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_accounting.py (new — 19 tests)"
+  ],
+  "success_rate": {
+    "backend": "42/45 (93%) — 18/19 accounting tests pass, 1 fails due to LIVE Razorpay; 24/26 regression pass, 2 fail due to LIVE gateway credentials switch (not iteration-3 regressions)",
+    "frontend": "100% — all 7 tabs, recharts, voucher post, Chart of Accounts 32 seeded, Trial Balance balanced, Spiritual removal, topbar Accounts link all verified"
+  },
+  "test_credentials": "admin@adopthelplesschildren.com / AHCCT@Admin2026 (verified working)",
+  "seed_data_creation": "Test suite created: 1 TEST account (code 99xx), 1 TEST UI voucher (V2026/00002, ₹500 office rent), 1 TEST donation 'TEST AcctIntegration' ₹777 (failed verify due to LIVE Razorpay). Backend seeded 32 default accounts on startup as designed.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Razorpay is LIVE — `test_donation_verify_and_ai` and donation auto-post integration tests fail because mock pay_ids are rejected by real signature verify. PhonePe LIVE auth fails (35-char secret, needs 36). All accounting endpoints work correctly. Voucher form testids: vform-type, vform-date, vform-narration, vform-acc-{i}, vform-debit-{i}, vform-credit-{i}, vform-submit, vform-add-entry. Tab testids: acc-tab-dashboard|vouchers|accounts|trial|ie|bs|80g. Topbar accounting link testid: topbar-accounting. /spiritual route now renders empty Layout (no 404 page) — confirmed Spiritual page file deleted from /app/frontend/src/pages/. server.py grew to 1108 lines — splitting into routers is overdue.",
+  "rca of the issue": "test_donation_verify_and_ai 400 Signature verification failed — RCA: Razorpay was switched from MOCK to LIVE in iteration 3 (rzp_live_RpTXSvpgx0JXHF in .env). Mock pay_id 'pay_mock_1' fails real HMAC-SHA256 signature verification. Mitigation: use pytest.mark.xfail on these tests or create a separate dev-only verify endpoint that bypasses signature for TEST_ donations. Same applies to PhonePe test which uses a 35-char secret (needs 36). Neither is an iteration-3 regression."
+}

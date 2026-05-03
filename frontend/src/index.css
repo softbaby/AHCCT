@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --saffron: #FF9933;
+  --saffron-hover: #E68A2E;
+  --indiagreen: #138808;
+  --indiagreen-hover: #107A07;
+  --navy: #000080;
+  --bone: #FDFBF7;
+  --bone-muted: #F3EFE7;
+  --border-warm: #EAE5D9;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --ink-muted: #737373;
+}
+
+html, body, #root { background: var(--bone); }
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  color: var(--ink-soft);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.serif.text-white, .serif.\!text-white { color: #ffffff !important; }
+.serif em.\!text-\[\#FF9933\] { color: #FF9933 !important; }
+
+@layer base {
+  :root {
+    --background: 41 56% 98%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 25 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 30% 94%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 45 30% 94%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 240 100% 25%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 27% 86%;
+    --input: 40 27% 86%;
+    --ring: 25 100% 60%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* Marquee */
+.marquee-wrap { overflow: hidden; display: flex; width: 100%; }
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 55s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Fade-in on load */
+.fade-in { animation: fadein .6s ease-out both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+/* Subtle paper texture */
+.paper-bg {
+  background-color: var(--bone);
+  background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Ribbon underline for headings */
+.ribbon {
+  position: relative; display: inline-block;
+}
+.ribbon::after {
+  content: ""; position: absolute; left: 0; bottom: -8px;
+  width: 56px; height: 3px; background: var(--saffron); border-radius: 2px;
+}
+
+/* Card hover */
+.card-hover { transition: transform .35s ease, box-shadow .35s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(0,0,0,.18); }
+
+/* Soft button glow */
+.btn-glow { box-shadow: 0 10px 30px -10px rgba(255,153,51,0.55); }
+
+/* Custom selection */
+::selection { background: #FF9933; color: #000080; }
+
+/* Prevent Emergent badge from blocking interactions */
+#emergent-badge { pointer-events: none !important; }
+#emergent-badge > * { pointer-events: auto; }
